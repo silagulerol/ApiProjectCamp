@@ -10,7 +10,7 @@ namespace ApiProjectCamp.WebApi.Controllers
     public class CategoriesController : ControllerBase
     {
         private readonly ApiContext _context;
-
+         
         public CategoriesController(ApiContext context)
         {
             _context = context;

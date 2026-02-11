@@ -1,4 +1,8 @@
 using ApiProjectCamp.WebApi.Context;
+using ApiProjectCamp.WebApi.Entities;
+using ApiProjectCamp.WebApi.ValidationRules;
+using FluentValidation;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 //contex sýnýfýnýn registration'ý yapýlmalý
 builder.Services.AddDbContext<ApiContext>();
+builder.Services.AddAutoMapper(Assembly.GetExecutingAssembly());
+builder.Services.AddScoped< IValidator<Product>, ProductValidator>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

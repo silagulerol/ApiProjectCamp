@@ -7,14 +7,18 @@ namespace ApiProjectCamp.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ChefController : ControllerBase
+    public class ChefsController : ControllerBase
     {
+        // Bu kısımda dependency injection ile ApiContext nesnesi alınır
+
         private readonly ApiContext _context;
 
-        public ChefController(ApiContext context)
+        public ChefsController(ApiContext context)
         {
             _context = context;
         }
+
+        // Burada entity'lere yönelik CRUD işlemleri tanımlanır
 
         [HttpGet]
         public IActionResult GetChefs()
@@ -26,8 +30,13 @@ namespace ApiProjectCamp.WebApi.Controllers
         [HttpPost]
         public IActionResult CreateChef(Chef chef)
         {
+            // _context DbContext (represents database) nesnesi kullanılarak Chefs table'ına yeni bir chef eklenir
             _context.Chefs.Add(chef);
+
+            // Değişiklikler veritabanına kaydedilir
             _context.SaveChanges();
+
+            // Gelen request'e bir Ok respons'u dönülür
             return Ok("Added Chef Successfully");
         }
 
